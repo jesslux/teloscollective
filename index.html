@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telos Collective — Purposeful Consultancy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:  #3A5A38;
+      --sage:    #7A9E7A;
+      --sage-lt: #A8C5A0;
+      --cream:   #FAF7F2;
+      --ivory:   #F0EDE6;
+      --stone:   #C8BEAf;
+      --text:    #2A3828;
+      --mid:     #6B7B68;
+      --light:   #A8B8A4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 5vw;
+      background: rgba(250,247,242,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(120,160,120,0.18);
+      transition: box-shadow 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--sage); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--forest); }
+
+    .nav-cta {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.6rem;
+      border: 1px solid var(--sage);
+      color: var(--forest);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--sage);
+      color: var(--cream);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--forest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 5vw 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 65%, rgba(168,197,160,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 20%, rgba(168,197,160,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage-lt);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--cream);
+      max-width: 820px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--sage-lt);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(168,197,160,0.85);
+      max-width: 540px;
+      line-height: 1.85;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2.8rem;
+      background: var(--sage-lt);
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(168,197,160,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(to bottom, rgba(168,197,160,0.5), transparent);
+      animation: pulse-line 2s infinite;
+    }
+
+    @keyframes pulse-line {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5vw; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--sage); }
+
+    .section-body {
+      font-size: 0.975rem;
+      color: var(--mid);
+      max-width: 600px;
+      line-height: 1.9;
+    }
+
+    /* ── ABOUT TELOS ── */
+    #about {
+      background: var(--ivory);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-glyph {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(122,158,122,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .about-glyph::before {
+      content: '';
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(122,158,122,0.15);
+    }
+
+    .glyph-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      color: var(--sage);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+
+    .about-text p + p { margin-top: 1.25rem; }
+
+    /* ── EXPERTISE ── */
+    #expertise {
+      background: var(--cream);
+    }
+
+    .expertise-intro {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--ivory);
+      padding: 2.5rem 2rem;
+      border-top: 2px solid var(--sage);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(58,90,56,0.08);
+    }
+
+    .card-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(122,158,122,0.25);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    .card-tags {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(122,158,122,0.4);
+      color: var(--sage);
+    }
+
+    /* ── ABOUT JESS ── */
+    #jess {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .jess-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .jess-portrait {
+      width: 260px;
+      height: 320px;
+      background: rgba(168,197,160,0.08);
+      border: 1px solid rgba(168,197,160,0.2);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .portrait-placeholder {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: rgba(168,197,160,0.2);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      padding-bottom: 1rem;
+    }
+
+    .jess-portrait-note {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(168,197,160,0.4);
+    }
+
+    .jess-content .section-title { color: var(--cream); }
+    .jess-content .section-label { color: var(--sage-lt); }
+    .jess-content .section-body { color: rgba(168,197,160,0.8); max-width: 100%; }
+
+    .jess-content p + p { margin-top: 1.25rem; }
+
+    .credentials {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .credential {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: rgba(168,197,160,0.7);
+    }
+
+    .credential::before {
+      content: '—';
+      color: var(--sage-lt);
+      flex-shrink: 0;
+    }
+
+    .credential strong { color: var(--cream); font-weight: 500; }
+
+    /* ── APPROACH ── */
+    #approach {
+      background: var(--ivory);
+    }
+
+    .approach-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .principles {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .principle-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--sage);
+      font-weight: 400;
+      padding-top: 0.1rem;
+    }
+
+    .principle-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+
+    .principle-text span {
+      font-size: 0.875rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .quote-block {
+      background: var(--forest);
+      padding: 3rem;
+      position: relative;
+    }
+
+    .quote-block::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      color: rgba(168,197,160,0.15);
+      position: absolute;
+      top: -1rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-attr {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage-lt);
+    }
+
+    /* ── CONNECT ── */
+    #connect {
+      background: var(--ivory);
+      text-align: center;
+    }
+
+    .connect-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    #connect .section-title { color: var(--forest); }
+    #connect .section-body {
+      color: var(--mid);
+      max-width: 100%;
+      text-align: center;
+      margin: 0 auto 2.5rem;
+    }
+
+    .connect-email {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--sage);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+
+    .connect-email:hover { color: var(--forest); }
+
+    .divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(122,158,122,0.3);
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #2A3D28;
+      padding: 2rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: rgba(250,247,242,0.4);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-logo span { color: rgba(168,197,160,0.6); }
+
+    footer p {
+      font-size: 0.75rem;
+      color: rgba(168,197,160,0.35);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid,
+      .jess-grid,
+      .approach-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .cards { grid-template-columns: 1fr; }
+
+      .about-visual { display: none; }
+      .jess-portrait { width: 100%; height: 200px; }
+
+      .nav-links { display: none; }
+
+      .hero-title { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      section { padding: 4rem 1.25rem; }
+      footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">TELOS<span>.</span>COLLECTIVE</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#jess">Jess Luxton</a></li>
+      <li><a href="#approach">Approach</a></li>
+    </ul>
+    <a class="nav-cta" href="#connect">Let's Talk</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Telos Collective &mdash; teloscollective.com</p>
+    <h1 class="hero-title">
+      Collective expertise.<br /><em>Singular purpose.</em>
+    </h1>
+    <p class="hero-sub">
+      <em style="font-style:italic;color:rgba(200,226,200,0.9)">Telos</em> — the ancient Greek concept of ultimate purpose and end goal.
+      The Collective is what happens when the right people, ideas, and expertise come together to reach it.
+    </p>
+    <a class="btn-primary" href="#about">Discover the Collective</a>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ABOUT TELOS -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-glyph">
+          <span class="glyph-inner">TC</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-label">What We Are</span>
+        <h2 class="section-title">A consultancy built around <em>purpose</em></h2>
+        <div class="section-body">
+          <p>Telos Collective is a strategic consultancy that brings together deep expertise across AI leadership, executive education, and organisational capability — united under a single, purposeful brand.</p>
+          <p>The word <strong>telos</strong> speaks to ultimate ends: the destination you're building toward, the version of your organisation that knows why it exists and how to get there. The <strong>Collective</strong> is how we get you there — by drawing on a network of thinkers, practitioners, and educators who collaborate rather than operate in silos.</p>
+          <p>This is not a big agency. It is a deliberate gathering of expertise — with the agility of an independent practice and the depth of a seasoned team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <div class="expertise-intro">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Three areas of <em>deep work</em></h2>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3 class="card-title">AI Leadership &amp; Capability</h3>
+        <p class="card-body">
+          Helping organisations build genuine AI fluency — not just awareness. We design and deliver engagements that equip business leaders and their teams to lead confidently in an AI-accelerated world.
+        </p>
+        <div class="card-tags">
+          <span class="tag">Executive Programs</span>
+          <span class="tag">Team Capability</span>
+          <span class="tag">Applied AI</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3 class="card-title">Executive Education</h3>
+        <p class="card-body">
+          Rigorous, industry-linked education programs designed for senior leaders. Delivered in-house, open-enrolment, or by sector — grounded in real-world applicability and designed to create lasting change.
+        </p>
+        <div class="card-tags">
+          <span class="tag">In-House Delivery</span>
+          <span class="tag">AI for Executives</span>
+          <span class="tag">Leadership</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3 class="card-title">Strategic Consultancy</h3>
+        <p class="card-body">
+          End-to-end strategic advisory for organisations navigating transformation. Business development, operational design, and go-to-market strategy — drawing on hands-on experience across multiple sectors.
+        </p>
+        <div class="card-tags">
+          <span class="tag">Transformation</span>
+          <span class="tag">Business Development</span>
+          <span class="tag">Go-to-Market</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT JESS -->
+  <section id="jess">
+    <div class="jess-grid">
+      <div class="jess-portrait">
+        <span class="portrait-placeholder">JL</span>
+        <span class="jess-portrait-note">Jess Luxton</span>
+      </div>
+      <div class="jess-content">
+        <span class="section-label">The Founder</span>
+        <h2 class="section-title">Jess Luxton</h2>
+        <div class="section-body">
+          <p>Jess Luxton is a strategist, educator, and business builder with a career defined by connecting the right people, ideas, and institutions — and making things actually happen.</p>
+          <p>Through <strong style="color:var(--cream)">Atlas Consulting</strong>, Jess builds AI capability inside organisations — designing and delivering engagements that equip business leaders for the realities of AI-driven change.</p>
+          <p>As a leader in executive education, she bridges the gap between rigorous learning design and industry application — creating AI leadership programs that are as practical as they are strategic, delivered in-house, open-enrolment, or by sector.</p>
+          <p>Her instinct for people, operations, and business development was sharpened through building and running Erban Spa — a day spa franchise that forged her understanding of what it really takes to lead an organisation from the ground up.</p>
+        </div>
+        <div class="credentials">
+          <div class="credential"><strong>Atlas Consulting</strong> — AI capability &amp; organisational transformation</div>
+          <div class="credential"><strong>Executive Education</strong> — AI leadership programs for senior leaders</div>
+          <div class="credential"><strong>Erban Spa / Erban Massages Ltd</strong> — Franchise operations &amp; business development</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="approach-inner">
+      <div>
+        <span class="section-label">How We Work</span>
+        <h2 class="section-title">Built on <em>depth,</em> not breadth</h2>
+        <div class="principles">
+          <div class="principle">
+            <span class="principle-num">01</span>
+            <div class="principle-text">
+              <strong>Purposeful collaboration</strong>
+              <span>We bring in the right expertise for each engagement — not a fixed team, but the best people for what you actually need.</span>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle-num">02</span>
+            <div class="principle-text">
+              <strong>Grounded in real application</strong>
+              <span>Everything we design and deliver is tested in the real world — not academic theory for its own sake.</span>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle-num">03</span>
+            <div class="principle-text">
+              <strong>Outcomes over outputs</strong>
+              <span>We measure success by what changes in your organisation — not the number of workshops delivered or slide decks produced.</span>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle-num">04</span>
+            <div class="principle-text">
+              <strong>Independent, always</strong>
+              <span>No vendor lock-in. No agenda beyond yours. We tell you what you need to hear, not what's easiest to say.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-block">
+        <p class="quote-text">Most organisations don't lack good ideas. They lack the clarity, capability, and collective to act on them at the right time.</p>
+        <p class="quote-attr">— Jess Luxton, Founder, Telos Collective</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect">
+    <div class="connect-inner">
+      <span class="section-label">Start a Conversation</span>
+      <h2 class="section-title">Ready to find your <em>telos?</em></h2>
+      <p class="section-body">
+        Whether you're looking to build AI capability, design an executive education program, or think through your next strategic move — we'd love to hear from you.
+      </p>
+      <div class="divider"></div>
+      <a class="connect-email" href="mailto:Jess@teloscollective.com">Jess@teloscollective.com</a>
+      <a class="btn-primary" href="mailto:Jess@teloscollective.com">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">TELOS<span>.</span>COLLECTIVE</span>
+    <p>&copy; 2026 Telos Collective. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
